@@ -1,4 +1,4 @@
-### **Rails - Config & First Migration**
+### **Config & First Migration**
 
 The same Publish/Subscribe pattern can be achieved with Rails through migration files and raw SQL.
 
@@ -56,7 +56,7 @@ bin/rails db:migrate
 
 This creates the `accounts` table which will be subscribed to.
 
-### **Rails - Publication Pattern**
+### **Publication Pattern**
 
 Create the publication migration file:
 
@@ -105,7 +105,7 @@ end
 
 **Note**: We are using `rolify` for application-level roles, but it cannot handle native PostgreSQL server database roles created through `CREATE ROLE` so we need SQL.
 
-### **Rails - Mirror Database**
+### **Mirror Database**
 
 For the `game_accounts` mirror database, specify the database when creating the migration:
 
@@ -135,7 +135,7 @@ bin/rails db:migrate:game_accounts
 
 **Note**: We're doing `db:migrate:game_accounts` instead of `db:migrate` this time -- the migration needs to run on the `game_accounts` database.
 
-### **Rails - Subscription Pattern**
+### **Subscription Pattern**
 
 Create the subscription migration file:
 
