@@ -1,5 +1,3 @@
-# PostgreSQL Publish / Subscribe
-
 **Question**: How can we mirror **website** information with the Publish/Subscribe pattern in SQL?
 
 ### **1. Create the Source Table**
