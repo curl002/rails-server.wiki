@@ -1,6 +1,6 @@
 **Question**: How can we mirror **website** information with the Publish/Subscribe pattern in SQL?
 
-### **1. Create the Source Table**
+### **Create the Source Table**
 
 In `website`, create an `accounts` table and populate it with a test user.
 
@@ -25,7 +25,7 @@ VALUES (
 );
 ```
 
-### **2. Create a Replication User / Role**
+### **Create a Replication User / Role**
 
 ```sql
 CREATE ROLE game_replication
@@ -39,7 +39,7 @@ This creates a PostgreSQL user/role named `game_replication`.
 - `REPLICATION` grants permission to establish PostgreSQL replication connections.
 - `PASSWORD 'some_password'` sets the password.
 
-### **3. Grant Read Permissions**
+### **Grant Read Permissions**
 
 ```sql
 GRANT CONNECT ON DATABASE website TO game_replication;
@@ -47,7 +47,7 @@ GRANT USAGE ON SCHEMA public TO game_replication;
 GRANT SELECT ON TABLE accounts TO game_replication;
 ```
 
-### **4. Create the Publication**
+### **Create the Publication**
 
 ```sql
 CREATE PUBLICATION game_accounts_pub
@@ -58,7 +58,7 @@ FOR TABLE accounts (
 );
 ```
 
-### **5. Create the Mirror Table**
+### **Create the Mirror Table**
 
 In the `game_accounts` database, create the table containing the data that will be published:
 
@@ -70,7 +70,7 @@ CREATE TABLE accounts (
 );
 ```
 
-### **6. Create the Subscription**
+### **Create the Subscription**
 
 ```sql
 CREATE SUBSCRIPTION website_accounts_sub
