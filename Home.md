@@ -2,21 +2,6 @@
 ### Gameplay
 **Game speeds**
 
-This project uses Godot 3.5.1, Ruby on Rails and PostgreSQL.
-
-The architecture:
-
-```
-              PostgreSQL
-             /          \
-            /            \
-     Rails server      Godot server
-         |                  |
-     website/admin       game logic
-                            |
-                      Godot clients
-```
-
 &nbsp;&nbsp;• 1x \
 &nbsp;&nbsp;• 2x \
 &nbsp;&nbsp;• 3x (fastest)
@@ -39,6 +24,21 @@ The architecture:
 **Note:** Consumables (boosters, bonuses etc) are sold on the website, and their effect declines the closer the player gets to the level cap.
 ## Technical Overview
 ### Database
+This project uses Godot 3.5.1, Ruby on Rails and PostgreSQL.
+
+The architecture:
+
+```
+              PostgreSQL
+             /          \
+            /            \
+     Rails server      Godot server
+         |                  |
+     website/admin       game logic
+                            |
+                      Godot clients
+```
+
 The database schema looks like:\
 \
 **website**
