@@ -1,28 +1,4 @@
 ## Overview
-### Gameplay
-**Game speeds**
-
-&nbsp;&nbsp;• 1x \
-&nbsp;&nbsp;• 2x \
-&nbsp;&nbsp;• 3x (fastest)
-
-**"Legendary" items**
-
-&nbsp;&nbsp;• Level 20 \
-&nbsp;&nbsp;• Level 50  \
-&nbsp;&nbsp;• Level 80 (max) 
-
-**Note:** These types of items carry over from season to season. \
-**Example:** A L20 item would be the best item available for level 20 (cutoff in the level 1-20 stage). \
-\
-**Level Stages:** Open up gradually, with players tentatively locked behind the ranges:
-
-&nbsp;&nbsp;• Levels 1 to 20 \
-&nbsp;&nbsp;• Levels 21 to 50 \
-&nbsp;&nbsp;• Levels 51 to 80 \
-\
-**Note:** Consumables (boosters, bonuses etc) are sold on the website, and their effect declines the closer the player gets to the level cap.
-## Technical Overview
 ### Database
 This project uses Godot 3.5.1, Ruby on Rails and PostgreSQL.
 
