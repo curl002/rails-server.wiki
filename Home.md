@@ -105,6 +105,8 @@ connection B
 
 and coordinates them.
 
+### Schema
+
 The database schema looks like:\
 \
 **website**
