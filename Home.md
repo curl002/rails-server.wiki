@@ -2,6 +2,21 @@
 ### Gameplay
 **Game speeds**
 
+This project uses Godot 3.5.1, Ruby on Rails and PostgreSQL.
+
+The architecture:
+
+```
+              PostgreSQL
+             /          \
+            /            \
+     Rails server      Godot server
+         |                  |
+     website/admin       game logic
+                            |
+                      Godot clients
+```
+
 &nbsp;&nbsp;• 1x \
 &nbsp;&nbsp;• 2x \
 &nbsp;&nbsp;• 3x (fastest)
