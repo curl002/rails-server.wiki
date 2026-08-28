@@ -85,7 +85,7 @@ and coordinates them.
 
 The database schema looks like:\
 \
-**website**
+**website** (rails server database)
 ```
 accounts
 purchases
@@ -94,14 +94,14 @@ item_ids
 square_tokens
 ...
 ```
-**accounts** ← read-only mirror of the original accounts table
+**accounts** (read/write rails server, read-only godot server)
 ```
 user_id (user id in the website database)
 subscription_ids
 item_ids
 ```
 
-**world**
+**world** (read/write godot server)
 ```
 user_id
 inventory
