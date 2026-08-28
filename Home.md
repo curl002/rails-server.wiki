@@ -39,6 +39,72 @@ The architecture:
                       Godot clients
 ```
 
+Both Rails and Godot connect directly to the same PostgreSQL database. PostgreSQL is explicitly designed for multiple concurrent database sessions, so Rails and Godot do not need to take turns accessing it.
+
+The main complication is that Godot 3.5.1 does not have a built-in PostgreSQL class, so we're building a database class with a GDNative extension built around PostgreSQL's libpq.
+
+```python
+# Database.gd
+extends Node
+
+var db
+
+func connect_to_database():
+    db = PostgreSQLClient.new()
+    #insert code here
+```
+
+For example, buying something:
+
+```ruby
+BEGIN;
+
+SELECT gold
+FROM players
+WHERE id = $1
+FOR UPDATE;
+
+-- verify enough gold
+
+UPDATE players
+SET gold = gold - $2
+WHERE id = $1;
+
+INSERT INTO inventories (player_id, item_id)
+VALUES ($1, $3);
+
+COMMIT;
+```
+
+Rails supports the same thing:
+
+```
+Player.transaction do
+  player = Player.lock.find(player_id)
+
+  raise "Not enough gold" if player.gold < price
+
+  player.gold -= price
+  player.save!
+
+  Inventory.create!(
+    player_id: player.id,
+    item_id: item_id
+  )
+end
+```
+
+Rails' pessimistic locking maps onto the underlying database's locking mechanism.
+
+That means it doesn't matter whether the other transaction came from Rails (connection A) or Godot (connection B). PostgreSQL sees:
+
+```
+connection A
+connection B
+```
+
+and coordinates them.
+
 The database schema looks like:\
 \
 **website**
